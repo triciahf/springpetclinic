@@ -1,0 +1,18 @@
+FROM schoolofdevops/maven:spring AS maven_build
+#FROM schoolofdevops/maven:petclinic AS maven_build
+
+ENV http_proxy="127.0.0.1:3128"
+ENV https_proxy="127.0.0.1:3128"
+ENV no_proxy="localhost,127.0.0.1,::1"
+
+
+WORKDIR /app
+
+COPY . .
+COPY settings.xml /usr/share/maven/conf/
+
+RUN mvn dependency:analyze
+
+#RUN rm -rf /app
+
+#CMD java -jar /petclinic.jar
